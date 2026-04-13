@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>파이리</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      min-height: 100vh;
+      background-color: #1a1a2e;
+      gap: 20px;
+    }
+    canvas {
+      image-rendering: pixelated;
+      image-rendering: crisp-edges;
+    }
+    p {
+      color: #e0d0c0;
+      font-family: 'Courier New', monospace;
+      font-size: 20px;
+      letter-spacing: 4px;
+    }
+  </style>
+</head>
+<body>
+  <canvas id="canvas"></canvas>
+  <p>파이리</p>
+
+  <script>
+    const PIXEL = 28;
+
+    const _ = null;
+    const O = '#F08030'; // 주황 몸통
+    const C = '#FAE8B0'; // 크림 배
+    const D = '#282828'; // 어두운 눈
+    const B = '#C07840'; // 갈색 꼬리
+    const R = '#F83800'; // 빨간 불꽃
+    const Y = '#F8C800'; // 노란 불꽃
+
+    //           0   1   2   3   4   5   6   7   8   9  10  11  12
+    const sprite = [
+      /* 0 */  [ _,  _,  _,  _,  _,  _,  _,  _,  _,  _,  Y,  _,  _],
+      /* 1 */  [ _,  _,  _,  _,  O,  O,  O,  O,  O,  _,  R,  _,  _],
+      /* 2 */  [ _,  _,  _,  O,  O,  O,  O,  O,  O,  O,  B,  _,  _],
+      /* 3 */  [ _,  _,  O,  O,  O,  D,  O,  D,  O,  O,  O,  B,  _],
+      /* 4 */  [ _,  _,  O,  O,  O,  O,  O,  O,  O,  O,  O,  B,  _],
+      /* 5 */  [ _,  O,  C,  C,  C,  C,  C,  C,  C,  C,  O,  _,  _],
+      /* 6 */  [ _,  O,  C,  C,  C,  C,  C,  C,  C,  O,  O,  _,  _],
+      /* 7 */  [ O,  O,  C,  C,  C,  C,  C,  C,  O,  O,  _,  _,  _],
+      /* 8 */  [ O,  O,  O,  O,  O,  O,  O,  O,  O,  _,  _,  _,  _],
+      /* 9 */  [ _,  O,  O,  _,  O,  O,  _,  _,  _,  _,  _,  _,  _],
+      /* 10*/  [ _,  O,  O,  _,  O,  O,  O,  _,  _,  _,  _,  _,  _],
+      /* 11*/  [ _,  _,  O,  _,  _,  _,  O,  _,  _,  _,  _,  _,  _],
+    ];
+
+    const rows = sprite.length;
+    const cols = sprite[0].length;
+    const canvas = document.getElementById('canvas');
+    canvas.width  = cols * PIXEL;
+    canvas.height = rows * PIXEL;
+
+    const ctx = canvas.getContext('2d');
+    sprite.forEach((row, y) => {
+      row.forEach((color, x) => {
+        if (color !== null) {
+          ctx.fillStyle = color;
+          ctx.fillRect(x * PIXEL, y * PIXEL, PIXEL, PIXEL);
+        }
+      });
+    });
+  </script>
+</body>
+</html>
